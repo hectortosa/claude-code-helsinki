@@ -1,8 +1,8 @@
 # Claude Code Community Helsinki 🇫🇮
 
-[![Built with Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![Next.js version](https://img.shields.io/github/package-json/dependency-version/hectortosa/claude-code-helsinki/next?style=for-the-badge&logo=next.js&label=Next.js&color=black)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
-[![Deployed on Vercel](https://img.shields.io/badge/Vercel-Deployed-black?style=for-the-badge&logo=vercel)](https://vercel.com)
+[![Hosted on Vercel](https://img.shields.io/badge/Hosted_on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com)
 
 > **Connect. Build. Share.** The official Anthropic community bringing together creators, builders, and professionals in Helsinki to exchange knowledge about AI-assisted development.
 
@@ -305,12 +305,15 @@ See [CLAUDE.md](./CLAUDE.md) for complete design system documentation.
 
 | Technology | Purpose | Version |
 |------------|---------|---------|
-| **Next.js** | React framework | 14+ |
-| **TypeScript** | Type safety | 5.3+ |
-| **Tailwind CSS** | Styling | 3.4+ |
-| **Framer Motion** | Animations | 11+ |
-| **Vercel** | Hosting | Latest |
-| **Luma** | Event management | API v1 |
+| **Next.js** | React framework (App Router) | 16 |
+| **React** | UI library | 19 |
+| **TypeScript** | Type safety (strict mode) | 5 |
+| **Tailwind CSS** | Styling | 4 |
+| **Framer Motion** | Animations | 11 |
+| **Vercel** | Hosting and Blob storage | - |
+| **Luma** | Event calendar (embed) | - |
+
+Major versions only; `package.json` has the exact ranges.
 
 ---
 
