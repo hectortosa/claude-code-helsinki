@@ -24,7 +24,7 @@ No test suite - verify changes with `npm run build` and manual browser testing.
 - **Styling**: Tailwind CSS 4 with custom design tokens
 - **Icons**: lucide-react
 - **Calendar**: Luma embed (https://luma.com/ClaudeCodeHelsinki)
-- **Signup**: API-based with Vercel Blob storage (pending → approved → processed)
+- **Signup**: API-based, requests stored as pending in Vercel Blob
 
 ## Architecture
 
@@ -34,7 +34,7 @@ No test suite - verify changes with `npm run build` and manual browser testing.
 |-----------|---------|
 | `src/components/terminal/Terminal.tsx` | Interactive CLI widget with `help`, `join`, `events`, `about`, `clear`, `theme` commands. Join flow submits to `/api/join`. |
 | `src/app/join/page.tsx` | Form-based join page, also submits to `/api/join`. |
-| `src/app/api/join/route.ts` | POST endpoint for join requests. Validates input, checks for duplicates, stores as pending in Vercel Blob. |
+| `src/app/api/join/route.ts` | POST endpoint for join requests. Validates input and stores the request as pending in Vercel Blob. |
 | `src/components/aurora/AuroraBackground.tsx` | Theme-aware hero background: aurora gradient (dark) or winter sky with snow (light) |
 | `src/components/snow/SnowParticles.tsx` | CSS-only falling snowflakes, visible only in light mode (`dark:hidden`) |
 | `src/components/forest/` | Pine tree forest divider SVG |
@@ -66,14 +66,14 @@ No test suite - verify changes with `npm run build` and manual browser testing.
 
 ## Join Request Flow
 
-Uses `@vercel/blob` for temporary storage of pending requests (URLs are public but unguessable).
+Uses `@vercel/blob` as the inbox for join requests (URLs are public but unguessable).
 
-1. **User submits** via terminal → stored in Blob as `join-requests/{id}.json` with status `pending`
-2. **Admin approves** via curl → changes status to `approved`
-3. **`/process-members` runs** (in claude-code-helsinki-members) → adds to `members.json`, sends welcome email, deletes blob
-4. **PII only persists** in private `members.json`
+1. **User submits** via the terminal widget or `/join` → `POST /api/join` stores `join-requests/{id}.json` with status `pending`
+2. **Review and onboarding** happen outside this repo, in private organizer tooling. This repo's responsibility ends once the request is stored.
 
-Request fields: `id`, `name`, `email`, `github?`, `linkedin?`, `x?`, `mastodon?`, `role`, `interests`, `newsletter`, `status`, `createdAt`, `updatedAt`
+The API does not check for duplicate submissions.
+
+Request fields: `id`, `name`, `email`, `github?`, `linkedin?`, `x?`, `mastodon?`, `role`, `interests`, `emailCommunications`, `status`, `createdAt`, `updatedAt`
 
 ## Git Workflow
 
