@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
     };
 
     // Store as JSON blob
-    // Note: URLs are public but unguessable. Processed requests are deleted.
+    // Note: URLs are public but unguessable.
     await put(
       `join-requests/${id}.json`,
       JSON.stringify(joinRequest, null, 2),
